@@ -1,0 +1,191 @@
+/* ===== Global Styles (iOS Look) ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: #f2f2f7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    color: #1c1c1e;
+}
+
+/* ===== Main Container ===== */
+.container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 800px;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* ===== Heading ===== */
+h1 {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* ===== Input Section ===== */
+.input-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    margin-bottom: 25px;
+    
+}
+
+.input-section input {
+    padding: 10px 14px;
+    border: none;
+    background: #f2f2f7;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.input-section input:focus {
+    background: #e5e5ea;
+    outline: none;
+}
+
+/* iOS Primary Button */
+.add-btn {
+    background: #007aff;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+    background: #005ecb;
+}
+
+/* iOS Delete Button */
+.delete-btn {
+    background-color: #ff3b30;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+    background-color: #e0271d;
+}
+
+.delete-btn:active {
+    transform: scale(0.96);
+}
+
+/* ===== Table ===== */
+table {
+    width: 90%;
+    max-width: 700px;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    table-layout: fixed;
+    word-wrap: break-word;
+}
+
+thead {
+    background: #f9f9fb;
+}
+
+thead th {
+    padding: 12px;
+    font-weight: 500;
+    color: #6e6e73;
+    text-align: center;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #f2f2f7;
+    font-size: 0.95rem;
+    text-align: center;
+    color: #1c1c1e;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f2f2f7;
+}
+
+/* ===== Total Expenses ===== */
+#totalExpenses {
+    margin: 20px auto 0;
+    padding: 14px 20px;
+    background: #d9f6d8;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #1c1c1e;
+    width: fit-content;
+    max-width: 90%;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 700px) {
+    .input-section {
+        grid-template-columns: 1fr;
+    }
+    .add-btn, .delete-btn {
+        width: 100%;
+    }
+    table {
+        width: 100%;
+        font-size: 0.85rem;
+    }
+    thead th, tbody td {
+        padding: 8px;
+    }
+    #totalExpenses {
+        font-size: 1rem;
+        padding: 10px 14px;
+    }
+}
+
+/* Extra: Mobile-friendly table scrolling */
+@media (max-width: 500px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
